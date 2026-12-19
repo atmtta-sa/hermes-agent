@@ -178,7 +178,7 @@ class TestAuthenticate:
 class TestSessionOps:
 
     @pytest.mark.asyncio
-    async def test_new_session_returns_authenticated_cross_provider_model_state(self):
+    async def test_new_codex_session_returns_only_codex_model_state(self):
         manager = SessionManager(
             agent_factory=lambda: SimpleNamespace(
                 model="gpt-5.4",
@@ -216,17 +216,15 @@ class TestSessionOps:
         assert isinstance(resp.models, SessionModelState)
         assert resp.models.current_model_id == "openai-codex:gpt-5.4"
         assert [model.model_id for model in resp.models.available_models] == [
-            "anthropic:claude-sonnet-4-6",
             "openai-codex:gpt-5.4",
             "openai-codex:gpt-5.4-mini",
         ]
         assert [model.name for model in resp.models.available_models] == [
-            "Anthropic · claude-sonnet-4-6",
             "OpenAI Codex · gpt-5.4",
             "OpenAI Codex · gpt-5.4-mini",
         ]
-        assert resp.models.available_models[1].description is not None
-        assert "current" in resp.models.available_models[1].description
+        assert resp.models.available_models[0].description is not None
+        assert "current" in resp.models.available_models[0].description
         picker_context.with_overrides.assert_called_once_with(
             current_provider="openai-codex",
             current_model="gpt-5.4",
