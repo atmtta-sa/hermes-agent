@@ -259,6 +259,11 @@ def build_model_state(model: str, provider: str, base_url: str) -> SessionModelS
     cat.add_inventory_rows(payload.get("providers") or [], provider_label)
     cat.add_named_catalogs(_named_custom_provider_catalogs(), normalized_provider)
     available_models = cat.models
+    if normalized_provider == "openai-codex":
+        available_models = [
+            item for item in available_models
+            if _choice_provider(item.model_id) == "openai-codex"
+        ]
 
     def empty_applies(provider_id: str) -> bool:
         return _empty_catalog_applies(provider_id, cat.empty_authoritative, normalize_provider)

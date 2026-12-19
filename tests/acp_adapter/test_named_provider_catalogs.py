@@ -210,7 +210,7 @@ class TestModelStateIncludesNamedProviders:
     async def test_named_provider_models_appear_in_model_state(self):
         manager = SessionManager(
             agent_factory=lambda: SimpleNamespace(
-                model="gpt-5.4", provider="openai-codex"
+                model="gpt-5.4", provider="openai"
             )
         )
         acp_agent = HermesACPAgent(session_manager=manager)
@@ -230,7 +230,7 @@ class TestModelStateIncludesNamedProviders:
         assert isinstance(resp.models, SessionModelState)
         ids = [m.model_id for m in resp.models.available_models]
         # Current provider's models come first, named endpoints after.
-        assert ids[0] == "openai-codex:gpt-5.4"
+        assert ids[0] == "openai:gpt-5.4"
         assert "custom:bedrock-mantle:openai.gpt-5.5" in ids
         named = next(
             m
